@@ -5,3 +5,4 @@ logs/
 *.wal
 .env
 .venv/
+dbt_internal_packages/

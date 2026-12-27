@@ -40,3 +40,34 @@ jobs:
         run: dbt build
         env:
           DUCKDB_PATH: sales_analytics_ci.duckdb
+
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Generate dbt docs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: dbt docs generate
+        env:
+          DUCKDB_PATH: sales_analytics_ci.duckdb
+
+      - name: Upload docs site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: target
+
+  deploy-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: dbt-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy docs site
+        id: deployment
+        uses: actions/deploy-pages@v4

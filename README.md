@@ -2,6 +2,8 @@
 
 A local, hands-on sales data engineering project for Windows, using DuckDB and dbt. It mirrors the layered Snowflake/dbt design but deliberately excludes orchestration. **There is no LANDING schema. RAW is the first persisted layer.**
 
+**[Browse the live dbt documentation and lineage](https://ss61933.github.io/sales-analytics-duckdb-dbt/)**
+
 ## Architecture and naming
 
 - Database file: `sales_analytics.duckdb`
@@ -53,7 +55,7 @@ Copy `profiles.yml.example` to `%USERPROFILE%\.dbt\profiles.yml`. If the file al
 
 ## GitHub CI
 
-The GitHub Actions workflow runs `dbt build` for pull requests targeting `main` and pushes to `main`. CI uses a temporary DuckDB file on the runner; it does not deploy to or retain a production database.
+The GitHub Actions workflow runs `dbt build` for pull requests targeting `main` and pushes to `main`. On pushes to `main`, it also generates and publishes the docs site using the sample seeds and a temporary DuckDB file on the runner. It does not deploy to or retain the local production database.
 
 ## First run
 
@@ -68,7 +70,20 @@ dbt test
 dbt docs generate
 ```
 
-`dbt build` builds seeds, models and tests according to dependencies. Run `dbt snapshot` after the initial build to establish the first SCD2 snapshot state. Open `target/index.html` for dbt docs. Close DBeaver or other processes holding the DuckDB file if dbt reports a file lock.
+`dbt build` builds seeds, models, snapshots and tests according to dependencies. Close DBeaver or other processes holding the DuckDB file if dbt reports a file lock.
+
+## dbt docs and lineage
+
+Generate and view the documentation for the local production database:
+
+```powershell
+dbt docs generate --target prod
+dbt docs serve --target prod
+```
+
+The docs site shows model and source descriptions, columns, and the lineage graph: upstream inputs and downstream dependencies described by dbt `source()` and `ref()` relationships. `dbt docs generate` writes `target/index.html`, `target/catalog.json`, and `target/manifest.json`.
+
+These are generated artifacts and `target/` is ignored by Git, so the HTML is not committed to the source repository. On each push to `main`, GitHub Actions rebuilds and publishes the docs site to the link at the top of this README. This keeps the reader-facing docs current without checking in stale generated files.
 
 ## Local production target
 
