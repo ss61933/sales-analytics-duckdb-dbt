@@ -103,6 +103,8 @@ The production database file is ignored by Git. GitHub Actions uses its own temp
 
 ## Practice exercises
 
+For a broader, scenario-based production learning plan, see [PENDING_STUDY.MD](./PENDING_STUDY.MD).
+
 ### 1. Trace data through layers
 
 After the first run, inspect `raw`, `staging`, `intermediate`, `dm`, `reporting` and `analytical`. Example DuckDB SQL:

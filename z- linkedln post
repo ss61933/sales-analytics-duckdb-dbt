@@ -1,0 +1,17 @@
+I’ve been building a hands-on dbt + DuckDB sales analytics project to strengthen my analytics engineering skills.
+
+The project models synthetic sales data from Austria, India, and Germany through raw, staging, intermediate, and reporting layers. I’ve also been practicing dbt tests, product snapshots (SCD Type 2), model-level lineage, and GitHub Actions CI.
+
+One lesson I’m taking away: a KPI needs more than a formula. You need to understand its business definition, grain, source fields, transformations, and data-quality checks—and be able to trace those clearly.
+
+This is a learning project using synthetic data, not a production-hosted data platform. I’m continuing to explore production scenarios such as schema changes, partial loads, incremental models, and safe deployments.
+
+GitHub project:
+https://github.com/ss61933/sales-analytics-duckdb-dbt
+
+dbt documentation and lineage:
+https://ss61933.github.io/sales-analytics-duckdb-dbt/
+
+I’d welcome feedback and suggestions from people working with dbt and analytics engineering.
+
+#dbt #DuckDB #AnalyticsEngineering #DataEngineering #SQL #GitHubActions
