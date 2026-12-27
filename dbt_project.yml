@@ -1,0 +1,52 @@
+name: sales_analytics_dbt
+version: '1.0.0'
+config-version: 2
+profile: sales_analytics_dbt
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  sales_analytics_dbt:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: dm
+      +materialized: table
+    reporting:
+      +schema: reporting
+      +materialized: table
+    analytical:
+      +schema: analytical
+      +materialized: table
+
+seeds:
+  sales_analytics_dbt:
+    +schema: raw
+    +quote_columns: false
+    +column_types:
+      sku_id: varchar
+      sale_date: date
+      quantity: integer
+      unit_price: double
+      net_amount: double
+      effective_date: date
+      loaded_at: timestamp
+      source_loaded_at: timestamp
+      ingested_at: timestamp
+
+snapshots:
+  sales_analytics_dbt:
+    +target_schema: dm

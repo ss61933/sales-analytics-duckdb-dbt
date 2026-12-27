@@ -1,0 +1,4 @@
+sku_id,atc_code,loaded_at,source_file_name,batch_id,source_loaded_at,ingested_at,record_source
+DE-001,A01,2026-01-03 08:00:00,atc_germany.csv,SEED_ATC_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+DE-002,B02,2026-01-03 08:00:00,atc_germany.csv,SEED_ATC_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+DE-003,C03,2026-01-03 08:00:00,atc_germany.csv,SEED_ATC_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED

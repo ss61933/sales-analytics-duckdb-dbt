@@ -1,0 +1,4 @@
+country_code,sku_id,product_name,category,effective_date,loaded_at,source_file_name,batch_id,source_loaded_at,ingested_at,record_source
+DE,DE-001,Sparkling Water,Beverages,2026-01-01,2026-01-03 08:00:00,sku_master_germany.csv,SEED_SKU_MASTER_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+DE,DE-002,Dark Chocolate,Snacks,2026-01-01,2026-01-03 08:00:00,sku_master_germany.csv,SEED_SKU_MASTER_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+DE,DE-003,Rye Bread,Bakery,2026-01-01,2026-01-03 08:00:00,sku_master_germany.csv,SEED_SKU_MASTER_GERMANY,2026-01-03 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED

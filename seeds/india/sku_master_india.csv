@@ -1,0 +1,4 @@
+country_code,sku_id,product_name,category,effective_date,loaded_at,source_file_name,batch_id,source_loaded_at,ingested_at,record_source
+IN,IN-001,Masala Tea,Beverages,2026-01-01,2026-01-02 08:00:00,sku_master_india.csv,SEED_SKU_MASTER_INDIA,2026-01-02 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+IN,IN-002,Basmati Rice,Grocery,2026-01-01,2026-01-02 08:00:00,sku_master_india.csv,SEED_SKU_MASTER_INDIA,2026-01-02 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+IN,IN-003,Mango Pickle,Grocery,2026-01-01,2026-01-02 08:00:00,sku_master_india.csv,SEED_SKU_MASTER_INDIA,2026-01-02 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED

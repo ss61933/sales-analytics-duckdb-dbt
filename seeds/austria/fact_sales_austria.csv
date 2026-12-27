@@ -1,0 +1,4 @@
+country_code,sale_date,sku_id,quantity,unit_price,net_amount,source_file_name,batch_id,source_loaded_at,ingested_at,record_source
+AT,2026-01-05,AT-001,2,8.5,17.0,fact_sales_AT_202601.csv,BATCH_AT_202601,2026-01-01 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+AT,2026-01-06,AT-002,3,4.0,12.0,fact_sales_AT_202601.csv,BATCH_AT_202601,2026-01-01 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED
+AT,2026-02-04,AT-001,1,8.5,8.5,fact_sales_AT_202602.csv,BATCH_AT_202602,2026-01-01 08:00:00,2026-01-01 09:00:00,LOCAL_CSV_SEED

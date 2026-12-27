@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "dbt.interpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+}
