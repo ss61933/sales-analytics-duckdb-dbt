@@ -70,6 +70,18 @@ dbt docs generate
 
 `dbt build` builds seeds, models and tests according to dependencies. Run `dbt snapshot` after the initial build to establish the first SCD2 snapshot state. Open `target/index.html` for dbt docs. Close DBeaver or other processes holding the DuckDB file if dbt reports a file lock.
 
+## Local production target
+
+The `prod` target uses a separate `sales_analytics_prod.duckdb` file on this PC. It uses the same project models and schemas as `dev`, but it is not a hosted or highly available production database. To deploy the sample project locally:
+
+```powershell
+dbt debug --target prod
+dbt seed --full-refresh --target prod
+dbt build --target prod
+```
+
+The production database file is ignored by Git. GitHub Actions uses its own temporary CI database and does not deploy to this local production file.
+
 ## Source files
 
 `seeds/` contains sample source deliveries for Austria (`AT`), India (`IN`) and Germany (`DE`). Country-specific files are retained: Austria brand and Germany ATC. The seed files are the local source-file simulation; dbt loads them directly into `raw`. They are not a separate landing layer.

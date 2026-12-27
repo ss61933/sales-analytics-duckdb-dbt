@@ -6,3 +6,8 @@ sales_analytics_dbt:
       path: "{{ env_var('DUCKDB_PATH', 'sales_analytics.duckdb') }}"
       threads: 4
       schema: main
+    prod:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PROD_PATH', 'sales_analytics_prod.duckdb') }}"
+      threads: 4
+      schema: main
